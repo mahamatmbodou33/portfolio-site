@@ -309,24 +309,6 @@ resource "aws_route53_record" "redirect" {
   }
 }
 
-# The mbodou.org records used to be the main site records; now they're the redirect records.
-moved {
-  from = aws_route53_record.site["mbodou.org-A"]
-  to   = aws_route53_record.redirect["mbodou.org-A"]
-}
-moved {
-  from = aws_route53_record.site["mbodou.org-AAAA"]
-  to   = aws_route53_record.redirect["mbodou.org-AAAA"]
-}
-moved {
-  from = aws_route53_record.site["www.mbodou.org-A"]
-  to   = aws_route53_record.redirect["www.mbodou.org-A"]
-}
-moved {
-  from = aws_route53_record.site["www.mbodou.org-AAAA"]
-  to   = aws_route53_record.redirect["www.mbodou.org-AAAA"]
-}
-
 resource "aws_route53_record" "google_verification" {
   zone_id = data.aws_route53_zone.this.zone_id
   name    = var.domain_name

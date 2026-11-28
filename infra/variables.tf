@@ -59,5 +59,5 @@ variable "github_repo_id" {
 variable "redirect_domains" {
   description = "Extra domains that 301-redirect to domain_name"
   type        = list(string)
-  default     = ["mbodou.org"]
+  default     = []
 }
